@@ -11,10 +11,12 @@ const TITLE = "The veDUST Field Guide";
 const DESCRIPTION = "Every veDUST character, frame, Legendary path and Character Magic item, explained simply.";
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://vedustguide.neverland.money"),
   title: { default: TITLE, template: `%s | ${TITLE}` },
   description: DESCRIPTION,
-  openGraph: { type: "website", siteName: TITLE, title: TITLE, description: DESCRIPTION },
-  twitter: { card: "summary", title: TITLE, description: DESCRIPTION },
+  // Used for link previews in X, Telegram, Discord, iMessage and Slack. "./" is each page's own address.
+  openGraph: { type: "website", url: "./", siteName: TITLE, title: TITLE, description: DESCRIPTION },
+  twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
